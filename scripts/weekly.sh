@@ -5,6 +5,8 @@
 #   1. build_charts.py pulls the EIA series and rewrites output/.
 #   2. If the CSV changed: commit and push. GitHub Pages then serves the new
 #      chart at data4thepeople.github.io/CrackSpreadCalc/output/crack_spread_321_weekly.html
+#   3. After the push: scripts/update_prismic.py sets the page's updated date and
+#      schema dates in Prismic, as a draft in the Migration Release.
 # Success and failure each show a macOS alert box; details are in logs/weekly.log.
 set -u
 ROOT="${0:A:h:h}"
@@ -52,4 +54,11 @@ git commit -q -m "Refresh crack spread with EIA week ending $week
 Automatic weekly update (scripts/weekly.sh). NY 3-2-1 \$$ny, GC \$$gc, WTI \$$wti." || fail "git commit"
 git push -q || fail "git push"
 echo "pushed: week ending $week"
-alert "Crack spread chart updated" "Week ending $week: NY 3-2-1 \$$ny, Gulf Coast \$$gc, WTI \$$wti. Live on GitHub Pages in a minute or two."
+# Only after a complete week is pushed: set the page's updated date and schema
+# dates in Prismic and send it to the Migration Release as a draft.
+if "$PY" scripts/update_prismic.py; then
+  prismic="Prismic page draft updated in the Migration Release; publish it there."
+else
+  prismic="Prismic update FAILED; details in logs/weekly.log."
+fi
+alert "Crack spread chart updated" "Week ending $week: NY 3-2-1 \$$ny, Gulf Coast \$$gc, WTI \$$wti. Live on GitHub Pages in a minute or two. $prismic"

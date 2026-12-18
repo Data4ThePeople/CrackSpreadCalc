@@ -6,6 +6,7 @@ A weekly chart of the U.S. 3-2-1 crack spread, a common rough measure of refinin
 
 - Interactive chart: https://data4thepeople.github.io/CrackSpreadCalc/output/crack_spread_321_weekly.html
 - GitHub Pages site: https://data4thepeople.github.io/CrackSpreadCalc/
+- Post: https://www.data4thepeople.com/p/crack-spread-chart/
 
 ## What's here
 
@@ -13,7 +14,10 @@ A weekly chart of the U.S. 3-2-1 crack spread, a common rough measure of refinin
 - `output/crack_spread_321_weekly.html`: the finished chart. One standalone file that works on desktop and mobile. It has date presets, a from/to range picker, and toggles for each series.
 - `output/crack_spread_data.csv`: the same weekly numbers as a table (date, NY Harbor spread, Gulf Coast spread, WTI price).
 - `requirements.txt`: the Python libraries the build needs.
-- `scripts/weekly.sh`: the unattended weekly refresh. It runs the build, and if a new full week of data arrived, commits and pushes the updated `output/` folder.
+- `scripts/weekly.sh`: the unattended weekly refresh. It runs the build, and if a new full week of data arrived, commits and pushes the updated `output/` folder and `latest.json`, then runs `update_prismic.py`.
+- `scripts/write_latest.py` and `tracker.json`: write `latest.json`, the newest NY Harbor value and its change from the week before, for the tracker card on the Data 4 The People site.
+- `scripts/update_prismic.py`: after a new week is pushed, sets the post's updated date and the dates in its search schema (Dataset), and sends the post to Prismic as a draft to review and publish.
+- `scripts/hero_crack-spread-chart.py`: rebuilds the post's 1680x1080 hero image in `posts/crack-spread-chart/images/`.
 - `scripts/org.data4thepeople.crackspread-weekly.plist`: the macOS launchd schedule that runs `weekly.sh` on Wednesday afternoon, with backup runs on Thursday morning and Monday morning for weeks EIA posts late.
 
 ## Data sources
