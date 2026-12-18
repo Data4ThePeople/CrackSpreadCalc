@@ -1,0 +1,13 @@
+{
+  "name": "3-2-1 crack spread (NY Harbor)",
+  "unit": "$/bbl",
+  "post_url": "https://www.data4thepeople.com/p/crack-spread-chart/",
+  "source_file": "output/crack_spread_data.csv",
+  "date_column": "date",
+  "value_column": "crack_NY",
+  "complete_columns": [
+    "crack_NY",
+    "crack_GC",
+    "WTI"
+  ]
+}

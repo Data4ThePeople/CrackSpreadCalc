@@ -44,7 +44,9 @@ if [[ -z "$ny" || -z "$gc" || -z "$wti" ]]; then
   echo "partial week $week (NY '$ny', GC '$gc', WTI '$wti'); not pushing"
   git checkout -q -- output; exit 0
 fi
+"$PY" scripts/write_latest.py || echo "latest.json not refreshed"
 git add output
+[[ -f latest.json ]] && git add latest.json
 git commit -q -m "Refresh crack spread with EIA week ending $week
 
 Automatic weekly update (scripts/weekly.sh). NY 3-2-1 \$$ny, GC \$$gc, WTI \$$wti." || fail "git commit"
